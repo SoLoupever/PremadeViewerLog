@@ -1,0 +1,10 @@
+package-as: PremadeViewerLog
+
+move-folders:
+
+ignore:
+  - .github
+  - .gitignore
+  - .gitattributes
+  - README
+  - README.md
