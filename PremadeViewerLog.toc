@@ -10,6 +10,9 @@
 ## Category-enUS: Dungeons & Raids
 ## Category-frFR: Donjons et raids
 
+## X-Curse-Project-ID: 1910961
+## X-Wago-ID: ZKbAAq61
+
 Locales\enUS.lua
 Locales\frFR.lua
 Locales\deDE.lua
