@@ -31,6 +31,7 @@ Modules\SignUp.lua
 UI\Theme.lua
 Modules\Leader.lua
 Modules\Declined.lua
+Modules\Browse.lua
 Modules\Pages.lua
 UI\Panel.lua
 UI\Options.lua

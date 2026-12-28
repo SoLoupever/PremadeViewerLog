@@ -11,7 +11,9 @@ local marks = {} -- [entry] = our frame
 local function GetPartyGUID(resultID)
 	local info = C_LFGList.GetSearchResultInfo(resultID)
 	if issecretvalue(info) or not info or not canaccesstable(info) then return end
-	return info.partyGUID, info
+	-- The identifier itself can be hidden, and a hidden value cannot be a table key.
+	if issecretvalue(info.partyGUID) then return end
+	return info.partyGUID
 end
 
 local function IsDeclined(resultID)
@@ -21,7 +23,7 @@ local function IsDeclined(resultID)
 		return true
 	end
 	local _, status = C_LFGList.GetApplicationInfo(resultID)
-	return status == "declined"
+	return not issecretvalue(status) and status == "declined"
 end
 
 local function CreateMark(entry)
@@ -53,7 +55,7 @@ local function UpdateMark(entry)
 end
 
 local function OnStatusChanged(_, _, resultID, status, _, groupName)
-	if status ~= "declined" then return end
+	if issecretvalue(status) or status ~= "declined" then return end
 	local partyGUID = GetPartyGUID(resultID)
 	if partyGUID then
 		ns.db.declines[partyGUID] = time()

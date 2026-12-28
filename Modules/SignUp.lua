@@ -33,6 +33,8 @@ end
 local function OnEntryPreClick(entry, button)
 	if button ~= "LeftButton" or IsShiftKeyDown() or not ns.db.oneClickSignUp then return end
 	if not ns.GetPage() then return end
+	-- While the group is listed, the other groups can be looked at, not joined.
+	if C_LFGList.HasActiveEntryInfo() then return end
 
 	local resultID = entry.resultID
 	local info = resultID and GetReadableResult(resultID)

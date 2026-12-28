@@ -117,17 +117,23 @@ function ns.ResetPage()
 	Refilter()
 end
 
+-- During some instance content the game hides group data from addons. What
+-- cannot be read never hides a group.
+local function CanRead(value)
+	return not issecretvalue(value) and (type(value) ~= "table" or canaccesstable(value))
+end
+
 local function HasRoomForMe(resultID, roles)
 	if not (roles.TANK or roles.HEALER or roles.DAMAGER) then
 		return true
 	end
 	local counts = C_LFGList.GetSearchResultMemberCounts(resultID)
-	if not counts then
+	if not CanRead(counts) or not counts then
 		return true
 	end
 	for role, checked in pairs(roles) do
 		local remaining = counts[role .. "_REMAINING"]
-		if checked and (not remaining or remaining > 0) then
+		if checked and (not CanRead(remaining) or not remaining or remaining > 0) then
 			return true
 		end
 	end
@@ -135,10 +141,13 @@ local function HasRoomForMe(resultID, roles)
 end
 
 local function HasMyClass(resultID, numMembers)
+	if not CanRead(numMembers) then
+		return false
+	end
 	local _, myClass = UnitClass("player")
 	for index = 1, numMembers or 0 do
 		local player = C_LFGList.GetSearchResultPlayerInfo(resultID, index)
-		if player and player.classFilename == myClass then
+		if CanRead(player) and player and CanRead(player.classFilename) and player.classFilename == myClass then
 			return true
 		end
 	end
@@ -147,7 +156,7 @@ end
 
 local function Matches(resultID, filter)
 	local info = C_LFGList.GetSearchResultInfo(resultID)
-	if issecretvalue(info) or not info or not canaccesstable(info) or issecretvalue(info.activityIDs) then
+	if not CanRead(info) or not info or not CanRead(info.activityIDs) then
 		return true
 	end
 	if filter.roles and not HasRoomForMe(resultID, filter.roles) then
@@ -157,6 +166,9 @@ local function Matches(resultID, filter)
 		return false
 	end
 	local activityID = info.activityIDs[1]
+	if not CanRead(activityID) then
+		return true
+	end
 	local activity = C_LFGList.GetActivityInfoTable(activityID)
 	if not activity then
 		return true
