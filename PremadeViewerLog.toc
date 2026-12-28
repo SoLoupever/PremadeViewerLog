@@ -1,0 +1,33 @@
+## Interface: 120107
+## Title: PremadeViewerLog
+## Notes: Dungeon, difficulty and role panel for the Premade Groups search, with one-click sign up.
+## Notes-frFR: Panneau de donjons, de difficulté et de rôles pour la recherche de groupes prédéfinis, avec inscription en un clic.
+## Author: SoLoup
+## Version: 0.1
+## IconTexture: Interface\AddOns\PremadeViewerLog\Assets\PVL
+## OptionalDeps: ElvUI, EllesmereUI
+## SavedVariables: PremadeViewerLogDB
+## Category-enUS: Dungeons & Raids
+## Category-frFR: Donjons et raids
+
+Locales\enUS.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Data\Abbreviations.lua
+Core\Core.lua
+Modules\Filter.lua
+Modules\SignUp.lua
+UI\Theme.lua
+Modules\Leader.lua
+Modules\Declined.lua
+Modules\Pages.lua
+UI\Panel.lua
+UI\Options.lua
