@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- Deutsch
+if GetLocale() ~= "deDE" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "Diesen Spieler blockieren"
+L.MENU_EDIT = "Blockierung bearbeiten"
+L.MENU_REMOVE = "Von der Blacklist entfernen"
+L.EDITOR_TITLE = "Spieler blockieren"
+L.LIST_TITLE = "Blacklist"
+L.ALERT_TITLE = "Blacklist-Warnung"
+L.NAME = "Charaktername"
+L.REALM = "Realm"
+L.REASONS = "Gründe"
+L.NOTE = "Notiz"
+L.REASON_BAD_DPS = "Schlechter Schaden"
+L.REASON_TOXIC = "Toxisch"
+L.REASON_NO_STRATS = "Kennt die Taktiken nicht"
+L.REASON_OTHER = "Sonstiges"
+L.SAVE = "Speichern"
+L.CANCEL = "Abbrechen"
+L.REMOVE = "Entfernen"
+L.EDIT = "Bearbeiten"
+L.ADD = "Hinzufügen"
+L.ERROR_NAME = "Gib einen Charakternamen ein."
+L.ERROR_REASON = "Wähle einen Grund oder schreibe eine Notiz."
+L.ERROR_NOT_READY = "Dein Realm ist noch nicht bekannt. Versuche es gleich noch einmal."
+L.ALERT_INTRO = "Blockierte Spieler sind in deiner Gruppe:"
+L.ALERT_QUESTION = "Möchtest du bleiben?"
+L.STAY = "Bleiben"
+L.LEAVE = "Gruppe verlassen"
+L.MORE = "+ %d weitere"
+L.LIST_EMPTY = "Kein blockierter Spieler."
+L.OLD_MAIN = "Bitte aktualisiere PremadeViewerLog: Die Blacklist benötigt eine neuere Version."

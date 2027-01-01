@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- Français
+if GetLocale() ~= "frFR" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "Bloquer cet utilisateur"
+L.MENU_EDIT = "Modifier le blocage"
+L.MENU_REMOVE = "Retirer de la blacklist"
+L.EDITOR_TITLE = "Bloquer un joueur"
+L.LIST_TITLE = "Blacklist"
+L.ALERT_TITLE = "Alerte blacklist"
+L.NAME = "Nom du personnage"
+L.REALM = "Serveur"
+L.REASONS = "Raisons"
+L.NOTE = "Note"
+L.REASON_BAD_DPS = "Mauvais DPS"
+L.REASON_TOXIC = "Toxique"
+L.REASON_NO_STRATS = "Ne connaît pas les strats"
+L.REASON_OTHER = "Autre"
+L.SAVE = "Enregistrer"
+L.CANCEL = "Annuler"
+L.REMOVE = "Retirer"
+L.EDIT = "Modifier"
+L.ADD = "Ajouter"
+L.ERROR_NAME = "Saisissez un nom de personnage."
+L.ERROR_REASON = "Cochez une raison ou écrivez une note."
+L.ERROR_NOT_READY = "Votre serveur n'est pas encore connu. Réessayez dans un instant."
+L.ALERT_INTRO = "Des joueurs de votre blacklist sont dans le groupe :"
+L.ALERT_QUESTION = "Voulez-vous rester ?"
+L.STAY = "Rester"
+L.LEAVE = "Quitter le groupe"
+L.MORE = "+ %d autres"
+L.LIST_EMPTY = "Aucun joueur bloqué."
+L.OLD_MAIN = "Mettez PremadeViewerLog à jour : la blacklist demande une version plus récente."

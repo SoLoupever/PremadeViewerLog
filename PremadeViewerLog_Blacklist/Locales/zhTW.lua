@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- 繁體中文
+if GetLocale() ~= "zhTW" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "封鎖該玩家"
+L.MENU_EDIT = "編輯封鎖"
+L.MENU_REMOVE = "從黑名單中移除"
+L.EDITOR_TITLE = "封鎖玩家"
+L.LIST_TITLE = "黑名單"
+L.ALERT_TITLE = "黑名單警告"
+L.NAME = "角色名稱"
+L.REALM = "伺服器"
+L.REASONS = "原因"
+L.NOTE = "備註"
+L.REASON_BAD_DPS = "傷害太低"
+L.REASON_TOXIC = "態度惡劣"
+L.REASON_NO_STRATS = "不懂打法"
+L.REASON_OTHER = "其他"
+L.SAVE = "儲存"
+L.CANCEL = "取消"
+L.REMOVE = "移除"
+L.EDIT = "編輯"
+L.ADD = "新增"
+L.ERROR_NAME = "請輸入角色名稱。"
+L.ERROR_REASON = "請勾選原因或填寫備註。"
+L.ERROR_NOT_READY = "尚未取得你的伺服器，請稍後再試。"
+L.ALERT_INTRO = "隊伍中有黑名單玩家："
+L.ALERT_QUESTION = "是否繼續留在隊伍？"
+L.STAY = "留下"
+L.LEAVE = "離開隊伍"
+L.MORE = "+ 另外%d名"
+L.LIST_EMPTY = "沒有封鎖的玩家。"
+L.OLD_MAIN = "請更新 PremadeViewerLog：黑名單需要更新的版本。"

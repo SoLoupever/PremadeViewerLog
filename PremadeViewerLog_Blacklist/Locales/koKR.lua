@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- 한국어
+if GetLocale() ~= "koKR" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "이 사용자 차단"
+L.MENU_EDIT = "차단 수정"
+L.MENU_REMOVE = "블랙리스트에서 제거"
+L.EDITOR_TITLE = "플레이어 차단"
+L.LIST_TITLE = "블랙리스트"
+L.ALERT_TITLE = "블랙리스트 경고"
+L.NAME = "캐릭터 이름"
+L.REALM = "서버"
+L.REASONS = "사유"
+L.NOTE = "메모"
+L.REASON_BAD_DPS = "낮은 딜량"
+L.REASON_TOXIC = "비매너"
+L.REASON_NO_STRATS = "공략을 모름"
+L.REASON_OTHER = "기타"
+L.SAVE = "저장"
+L.CANCEL = "취소"
+L.REMOVE = "제거"
+L.EDIT = "수정"
+L.ADD = "추가"
+L.ERROR_NAME = "캐릭터 이름을 입력하세요."
+L.ERROR_REASON = "사유를 선택하거나 메모를 작성하세요."
+L.ERROR_NOT_READY = "아직 서버를 확인할 수 없습니다. 잠시 후 다시 시도하세요."
+L.ALERT_INTRO = "블랙리스트에 있는 플레이어가 파티에 있습니다:"
+L.ALERT_QUESTION = "그대로 남으시겠습니까?"
+L.STAY = "남기"
+L.LEAVE = "파티 떠나기"
+L.MORE = "+ %d명 더"
+L.LIST_EMPTY = "차단한 플레이어가 없습니다."
+L.OLD_MAIN = "PremadeViewerLog를 업데이트하세요. 블랙리스트에는 최신 버전이 필요합니다."

@@ -1,4 +1,5 @@
 local addonName, ns = ...
+PremadeViewerLog = ns -- used by companion addons for the theme
 
 ns.DEFAULTS = {
 	language = "CLIENT", -- "CLIENT" or "ENGLISH"

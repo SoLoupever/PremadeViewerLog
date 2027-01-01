@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- Português (Brasil)
+if GetLocale() ~= "ptBR" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "Bloquear este usuário"
+L.MENU_EDIT = "Editar o bloqueio"
+L.MENU_REMOVE = "Remover da lista negra"
+L.EDITOR_TITLE = "Bloquear um jogador"
+L.LIST_TITLE = "Lista negra"
+L.ALERT_TITLE = "Alerta da lista negra"
+L.NAME = "Nome do personagem"
+L.REALM = "Reino"
+L.REASONS = "Motivos"
+L.NOTE = "Anotação"
+L.REASON_BAD_DPS = "DPS ruim"
+L.REASON_TOXIC = "Tóxico"
+L.REASON_NO_STRATS = "Não conhece as táticas"
+L.REASON_OTHER = "Outro"
+L.SAVE = "Salvar"
+L.CANCEL = "Cancelar"
+L.REMOVE = "Remover"
+L.EDIT = "Editar"
+L.ADD = "Adicionar"
+L.ERROR_NAME = "Digite o nome de um personagem."
+L.ERROR_REASON = "Marque um motivo ou escreva uma anotação."
+L.ERROR_NOT_READY = "Seu reino ainda não é conhecido. Tente novamente em instantes."
+L.ALERT_INTRO = "Há jogadores da sua lista negra no grupo:"
+L.ALERT_QUESTION = "Deseja ficar?"
+L.STAY = "Ficar"
+L.LEAVE = "Sair do grupo"
+L.MORE = "+ %d outros"
+L.LIST_EMPTY = "Nenhum jogador bloqueado."
+L.OLD_MAIN = "Atualize o PremadeViewerLog: a lista negra precisa de uma versão mais recente."

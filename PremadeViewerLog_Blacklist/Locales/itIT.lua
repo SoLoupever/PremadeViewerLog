@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- Italiano
+if GetLocale() ~= "itIT" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "Blocca questo utente"
+L.MENU_EDIT = "Modifica il blocco"
+L.MENU_REMOVE = "Rimuovi dalla lista nera"
+L.EDITOR_TITLE = "Blocca un giocatore"
+L.LIST_TITLE = "Lista nera"
+L.ALERT_TITLE = "Avviso lista nera"
+L.NAME = "Nome del personaggio"
+L.REALM = "Reame"
+L.REASONS = "Motivi"
+L.NOTE = "Nota"
+L.REASON_BAD_DPS = "DPS scarso"
+L.REASON_TOXIC = "Tossico"
+L.REASON_NO_STRATS = "Non conosce le tattiche"
+L.REASON_OTHER = "Altro"
+L.SAVE = "Salva"
+L.CANCEL = "Annulla"
+L.REMOVE = "Rimuovi"
+L.EDIT = "Modifica"
+L.ADD = "Aggiungi"
+L.ERROR_NAME = "Inserisci il nome di un personaggio."
+L.ERROR_REASON = "Spunta un motivo o scrivi una nota."
+L.ERROR_NOT_READY = "Il tuo reame non è ancora noto. Riprova tra un momento."
+L.ALERT_INTRO = "Nel gruppo ci sono giocatori della tua lista nera:"
+L.ALERT_QUESTION = "Vuoi restare?"
+L.STAY = "Resta"
+L.LEAVE = "Lascia il gruppo"
+L.MORE = "+ %d altri"
+L.LIST_EMPTY = "Nessun giocatore bloccato."
+L.OLD_MAIN = "Aggiorna PremadeViewerLog: la lista nera richiede una versione più recente."

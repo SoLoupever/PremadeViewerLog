@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- 简体中文
+if GetLocale() ~= "zhCN" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "屏蔽该玩家"
+L.MENU_EDIT = "编辑屏蔽"
+L.MENU_REMOVE = "从黑名单中移除"
+L.EDITOR_TITLE = "屏蔽玩家"
+L.LIST_TITLE = "黑名单"
+L.ALERT_TITLE = "黑名单警告"
+L.NAME = "角色名称"
+L.REALM = "服务器"
+L.REASONS = "原因"
+L.NOTE = "备注"
+L.REASON_BAD_DPS = "输出太低"
+L.REASON_TOXIC = "态度恶劣"
+L.REASON_NO_STRATS = "不懂打法"
+L.REASON_OTHER = "其他"
+L.SAVE = "保存"
+L.CANCEL = "取消"
+L.REMOVE = "移除"
+L.EDIT = "编辑"
+L.ADD = "添加"
+L.ERROR_NAME = "请输入角色名称。"
+L.ERROR_REASON = "请勾选原因或填写备注。"
+L.ERROR_NOT_READY = "尚未获取到你的服务器，请稍后再试。"
+L.ALERT_INTRO = "队伍中有黑名单玩家："
+L.ALERT_QUESTION = "是否继续留在队伍？"
+L.STAY = "留下"
+L.LEAVE = "离开队伍"
+L.MORE = "+ 另外%d名"
+L.LIST_EMPTY = "没有屏蔽的玩家。"
+L.OLD_MAIN = "请更新 PremadeViewerLog：黑名单需要更新的版本。"

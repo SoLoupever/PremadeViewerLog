@@ -1,0 +1,35 @@
+local _, ns = ...
+
+-- Русский
+if GetLocale() ~= "ruRU" then return end
+
+local L = ns.L
+L.MENU_BLOCK = "Заблокировать игрока"
+L.MENU_EDIT = "Изменить блокировку"
+L.MENU_REMOVE = "Убрать из черного списка"
+L.EDITOR_TITLE = "Блокировка игрока"
+L.LIST_TITLE = "Черный список"
+L.ALERT_TITLE = "Черный список: внимание"
+L.NAME = "Имя персонажа"
+L.REALM = "Игровой мир"
+L.REASONS = "Причины"
+L.NOTE = "Заметка"
+L.REASON_BAD_DPS = "Слабый урон"
+L.REASON_TOXIC = "Токсичный"
+L.REASON_NO_STRATS = "Не знает тактику"
+L.REASON_OTHER = "Другое"
+L.SAVE = "Сохранить"
+L.CANCEL = "Отмена"
+L.REMOVE = "Удалить"
+L.EDIT = "Изменить"
+L.ADD = "Добавить"
+L.ERROR_NAME = "Введите имя персонажа."
+L.ERROR_REASON = "Отметьте причину или напишите заметку."
+L.ERROR_NOT_READY = "Ваш игровой мир еще не определен. Повторите чуть позже."
+L.ALERT_INTRO = "В группе есть игроки из черного списка:"
+L.ALERT_QUESTION = "Хотите остаться?"
+L.STAY = "Остаться"
+L.LEAVE = "Покинуть группу"
+L.MORE = "+ еще %d"
+L.LIST_EMPTY = "Заблокированных игроков нет."
+L.OLD_MAIN = "Обновите PremadeViewerLog: для черного списка нужна более новая версия."
