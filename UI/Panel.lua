@@ -5,12 +5,13 @@ local PANEL_WIDTH = 256
 local PANEL_OFFSET = -3 -- the window borders touch
 local MARGIN = 14
 local CHECK_SIZE = 22
-local LIST_BOTTOM = -380
+local SEARCH_ROW = 28 -- Blizzard's search box, between the title and the pages
+local LIST_BOTTOM = -380 + SEARCH_ROW -- from the top of the main page
 local MIN_ROW_HEIGHT, MAX_ROW_HEIGHT = 19, 22
 local SCROLL_BAR_ROOM = 16
 local DISCORD_URL = "https://discord.gg/2gfEKGAT46"
 
-local panel, main, options, optionsButton, searchButton, resetButton
+local panel, main, options, optionsButton, resetButton
 local roleChecks, dungeonChecks = {}, {}
 local difficultyHeader, difficultyDropdown, listHeader, list, content
 local hideRoleCheck, hideClassCheck
@@ -311,7 +312,6 @@ function ns.RefreshPanel()
 
 	main:SetShown(not showingOptions)
 	options:SetShown(showingOptions)
-	searchButton:SetShown(not showingOptions)
 	resetButton:SetShown(not showingOptions)
 	optionsButton:SetText(showingOptions and L.BACK or L.OPTIONS)
 
@@ -404,9 +404,59 @@ local function HookRaiderIO()
 	hooksecurefunc(anchor, "SetPoint", PlaceRaiderIO)
 end
 
+-- Blizzard's own search box and refresh button are borrowed while the panel is
+-- shown: the game blocks a search started from an addon's copy. They are only
+-- re-anchored, never re-parented, as their scripts take the parent for the search panel.
+local searchHome -- where they were, while they are in the panel
+
+local function PlaceSearch(inPanel)
+	if inPanel == (searchHome ~= nil) then return end
+	local searchPanel = LFGListFrame.SearchPanel
+	local box, refresh = searchPanel.SearchBox, searchPanel.RefreshButton
+	local autoComplete = searchPanel.AutoCompleteFrame
+
+	if not inPanel then
+		for frame, home in pairs(searchHome) do
+			if home.points then
+				frame:ClearAllPoints()
+				for _, point in ipairs(home.points) do
+					frame:SetPoint(unpack(point, 1, 5))
+				end
+			end
+			frame:SetFrameLevel(home.level)
+		end
+		searchHome = nil
+		return
+	end
+
+	-- Read now rather than hard-coded: interface addons move these widgets.
+	searchHome = { [autoComplete] = { level = autoComplete:GetFrameLevel() } } -- it follows the box
+	for _, frame in ipairs({ box, refresh }) do
+		local points = {}
+		for index = 1, frame:GetNumPoints() do
+			points[index] = { frame:GetPoint(index) }
+		end
+		searchHome[frame] = { points = points, level = frame:GetFrameLevel() }
+	end
+
+	-- Both sides are anchored, so that the width Blizzard sets on show has no effect.
+	local y = -28 - SEARCH_ROW / 2
+	box:ClearAllPoints()
+	box:SetPoint("LEFT", panel, "TOPLEFT", MARGIN + 4, y) -- its border sticks out on the left
+	box:SetPoint("RIGHT", panel, "TOPRIGHT", -40, y) -- room for the refresh button
+	refresh:ClearAllPoints()
+	refresh:SetPoint("LEFT", box, "RIGHT", 0, 0)
+
+	-- The panel would draw over them; the suggestions go over everything.
+	box:SetFrameLevel(panel:GetFrameLevel() + 30)
+	refresh:SetFrameLevel(panel:GetFrameLevel() + 30)
+	autoComplete:SetFrameLevel(panel:GetFrameLevel() + 40)
+end
+
 local function UpdateVisibility()
 	local searchPanel = LFGListFrame.SearchPanel
 	panel:SetShown(ns.GetPage() ~= nil)
+	PlaceSearch(panel:IsShown())
 	HookRaiderIO()
 	PlaceRaiderIO()
 	if not panel:IsVisible() then return end
@@ -442,13 +492,14 @@ function ns.InitPanel()
 	panel:EnableMouse(true)
 	ns.SkinWindow(panel, "PremadeViewerLog")
 
-	local function CreatePage()
+	local function CreatePage(top)
 		local page = CreateFrame("Frame", nil, panel)
-		page:SetAllPoints()
+		page:SetPoint("TOPLEFT", 0, -top)
+		page:SetPoint("BOTTOMRIGHT")
 		page:SetFrameLevel(panel:GetFrameLevel() + 10)
 		return page
 	end
-	main, options = CreatePage(), CreatePage()
+	main, options = CreatePage(SEARCH_ROW), CreatePage(SEARCH_ROW)
 
 	CreateRoles()
 	CreateDifficulties()
@@ -460,11 +511,10 @@ function ns.InitPanel()
 	main.note:SetPoint("BOTTOMLEFT", MARGIN, 32)
 
 	-- The buttons stay above both pages.
-	local bar = CreatePage()
+	local bar = CreatePage(0)
 	bar:SetFrameLevel(panel:GetFrameLevel() + 20)
-	searchButton = CreateButton(bar, L.SEARCH, 86, function() ns.Search() end)
-	searchButton:SetPoint("BOTTOMLEFT", 10, 8)
-	resetButton = CreateButton(bar, L.RESET, 78, function()
+	local buttonWidth = (PANEL_WIDTH - 2 * 10 - 2) / 2
+	resetButton = CreateButton(bar, L.RESET, buttonWidth, function()
 		if ns.GetPage() == "DUNGEONS" then
 			ns.ResetFilter()
 		else
@@ -472,8 +522,8 @@ function ns.InitPanel()
 		end
 		ns.RefreshPanel()
 	end)
-	resetButton:SetPoint("LEFT", searchButton, "RIGHT", 2, 0)
-	optionsButton = CreateButton(bar, L.OPTIONS, 70, function()
+	resetButton:SetPoint("BOTTOMLEFT", 10, 8)
+	optionsButton = CreateButton(bar, L.OPTIONS, buttonWidth, function()
 		showingOptions = not showingOptions
 		ns.RefreshPanel()
 	end)
