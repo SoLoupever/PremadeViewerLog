@@ -2,8 +2,8 @@
 ## Title: PremadeViewerLog
 ## Notes: Dungeon, difficulty and role panel for the Premade Groups search, with one-click sign up.
 ## Notes-frFR: Panneau de donjons, de difficulté et de rôles pour la recherche de groupes prédéfinis, avec inscription en un clic.
-## Author: SoLoup
-## Version: 0.3
+## Author: SoLoup_ever
+## Version: 0.4
 ## IconTexture: Interface\AddOns\PremadeViewerLog\Assets\PVL
 ## OptionalDeps: ElvUI, EllesmereUI
 ## SavedVariables: PremadeViewerLogDB

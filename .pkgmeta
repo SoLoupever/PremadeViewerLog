@@ -1,6 +1,7 @@
 package-as: PremadeViewerLog
 
 move-folders:
+ PremadeViewerLog/PremadeViewerLog_Blacklist: PremadeViewerLog_Blacklist
 
 ignore:
   - .github

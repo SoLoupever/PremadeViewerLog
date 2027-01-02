@@ -2,8 +2,8 @@
 ## Title: PremadeViewerLog |cffff4040[Blacklist]|r
 ## Notes: Blacklist players and get a warning when one of them is in your group.
 ## Notes-frFR: Liste noire de joueurs, avec une alerte quand l'un d'eux est dans votre groupe.
-## Author: SoLoup
-## Version: 0.1
+## Author: SoLoup_ever
+## Version: 0.4
 ## IconTexture: Interface\AddOns\PremadeViewerLog\Assets\PVL
 ## Dependencies: PremadeViewerLog
 ## SavedVariables: PremadeViewerLog_BlacklistDB
